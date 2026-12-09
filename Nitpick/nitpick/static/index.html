@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f6f0" />
+    <title>Nitpick · Review workspace</title>
+    <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/style.css" />
+    <script src="/assets/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to review</a>
+    <header>
+      <div class="header-inner">
+        <a class="brand" href="#workspace" aria-label="Nitpick home"
+          ><span class="brandmark" aria-hidden="true">≠</span>Nitpick</a
+        >
+        <nav aria-label="Main navigation">
+          <a href="#workspace" id="nav-work" aria-current="page">Workspace</a
+          ><a href="#examples" id="nav-ex">AI examples</a>
+        </nav>
+        <span class="mode"><i></i> Offline rules</span>
+      </div>
+    </header>
+    <main id="main">
+      <section id="workspace">
+        <div class="intro">
+          <h1>Review workspace<span>.</span></h1>
+          <p>Review a unified diff or a public GitHub pull request.</p>
+        </div>
+        <div class="workspace-grid">
+          <section class="panel input-panel" aria-labelledby="input-title">
+            <div class="panel-head">
+              <span class="heading-icon" aria-hidden="true">±</span>
+              <h2 id="input-title">Review input</h2>
+            </div>
+            <div class="input-controls">
+              <div class="switch" role="group" aria-label="Input type">
+                <button id="paste-mode" aria-pressed="true">Paste diff</button
+                ><button id="pr-mode" aria-pressed="false">
+                  Public PR URL
+                </button>
+              </div>
+              <div class="sample-control">
+                <button
+                  id="sample"
+                  class="sample"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="sample-menu"
+                >
+                  Load sample <span aria-hidden="true">⌄</span>
+                </button>
+                <div id="sample-menu" hidden>
+                  <button id="load-cart">Cart with findings</button
+                  ><button id="load-clean">Clean change</button>
+                </div>
+              </div>
+            </div>
+            <div id="diff-box">
+              <label for="diff" class="filebar"
+                ><span class="lights" aria-hidden="true">● ● ●</span
+                ><span id="filename">unified.diff</span><span>DIFF</span></label
+              >
+              <div class="editor">
+                <pre id="gutter" aria-hidden="true"></pre>
+                <div class="source">
+                  <pre id="paint" aria-hidden="true"></pre>
+                  <textarea
+                    id="diff"
+                    spellcheck="false"
+                    wrap="off"
+                    autocapitalize="off"
+                    aria-label="Unified diff"
+                  ></textarea>
+                </div>
+              </div>
+              <div class="editor-foot">
+                <span>UTF-8</span><span id="size"></span>
+              </div>
+            </div>
+            <div id="url-box" hidden>
+              <label for="pr-url">Public GitHub pull request URL</label
+              ><input
+                id="pr-url"
+                type="url"
+                autocomplete="off"
+                placeholder="https://github.com/owner/repo/pull/123"
+              />
+              <p>Reads the public diff from GitHub. The review runs here.</p>
+            </div>
+            <div class="actionbar">
+              <button id="run" class="primary">
+                <span aria-hidden="true">▷</span> Run review</button
+              ><span class="limit">256 KiB limit</span>
+            </div>
+            <p class="notice">
+              <span aria-hidden="true">ⓘ</span>
+              <span
+                >Do not submit private or proprietary code. The public reviewer
+                uses offline rules. Free AI providers may retain prompts.</span
+              >
+            </p>
+          </section>
+          <section class="panel findings" aria-labelledby="results-title">
+            <div class="panel-head">
+              <span class="heading-icon" aria-hidden="true">☷</span>
+              <h2 id="results-title">Review results</h2>
+              <span class="result-state" id="state"></span>
+            </div>
+            <div id="results" aria-busy="false"></div>
+          </section>
+        </div>
+        <p id="status" role="status" class="sr-only"></p>
+        <div id="error" role="alert" hidden></div>
+      </section>
+      <section id="examples" hidden>
+        <div class="intro">
+          <h1>AI examples<span>.</span></h1>
+          <p>
+            Saved reviews of synthetic code, written by ChatGPT during
+            development.
+          </p>
+        </div>
+        <p class="privacy">
+          Opening an example uses no API calls. Free AI providers may retain
+          prompts or use them to improve their products. Do not submit private
+          or proprietary code.
+        </p>
+        <div id="saved-list"></div>
+      </section>
+      <footer>
+        <span class="footer-brand">≠ &nbsp; Nitpick</span
+        ><span>Public demo · Layer A</span>
+      </footer>
+    </main>
+  </body>
+</html>

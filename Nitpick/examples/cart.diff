@@ -1,0 +1,12 @@
+diff --git a/shop/cart.py b/shop/cart.py
+new file mode 100644
+--- /dev/null
++++ b/shop/cart.py
+@@ -0,0 +1,7 @@
++def add_item(item, cart=[]):
++    if item == None:
++        return cart
++    cart.append(item)
++    for _ in list(range(3)):
++        pass
++    return cart

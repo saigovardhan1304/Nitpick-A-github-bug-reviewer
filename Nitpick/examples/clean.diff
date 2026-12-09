@@ -1,0 +1,13 @@
+--- /dev/null
++++ b/shop/price.py
+@@ -0,0 +1,2 @@
++def total(prices):
++    return sum(prices)
+--- /dev/null
++++ b/tests/test_price.py
+@@ -0,0 +1,5 @@
++from shop.price import total
++
++
++def test_empty_cart():
++    assert total([]) == 0
