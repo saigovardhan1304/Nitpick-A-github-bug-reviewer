@@ -2,6 +2,9 @@ Nitpick
 =======
 
 Nitpick reviews unified diffs for likely bugs, security risks, style issues, performance problems, and missing test changes. Its current release includes a local CLI and a browser demo that use the same offline review engine.
+<img width="2758" height="1560" alt="image" src="https://github.com/user-attachments/assets/0551374e-803c-414f-afc1-737acf344b0b" />
+
+
 
 Features
 --------
